@@ -6,6 +6,7 @@ export default function MovieDetails() {
         <div>
             <h1>Movie Details</h1>
             <p>Movie ID: {id}</p>
+            <p>"8. In the 'movie details' component, display the ID of the movie that was clicked."</p>
         </div>
     )
 }
