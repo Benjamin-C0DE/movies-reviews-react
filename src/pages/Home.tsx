@@ -1,40 +1,5 @@
 ﻿/* want to do
-
-Design HEAVLILY ispired by a figma propt
-
-Design:
-"carousel" list of the movies.
-first carousel is sorted by release date, the following carousel is sorted by each Genre available, and the last carousel is sorted by top audience rating averages
-
-| All movies (sorted by release date)|
-| {movie 1} {movie 2} {movie 3} {movie 4} {movie 5} |
-
-|Action|
-| {movie 1} {movie 2} {movie 3} {movie 4} {movie 5} |
-
-|Comedy|
-| {movie 1} {movie 2} {movie 3} {movie 4} {movie 5} |
-...(continues for each genre))
-
-image folder [check]
-Have hero page image. [check]
-Click the movie poster to go to the movie details page. [check]
-
-Deatils: [design to do next check in or after check in 8]
-has the Poster, title, average audience rating as the first line because those are the most important things to know about a movie.
-Then the runtime, release date, and a list of idivudual reviews with the review details, the reviewer's name, and the review date.
-|post|
-|title|
-|average audience rating|
-----
-|runtime|
-|release date|
-|critic reviews| <- might make this a carousel list as well to reduce page size
-
-
-details for check 8. "In the 'movie details' component, display the ID of the movie that was clicked." 
-so right now displays the ID of the movie that was clicked on the movie details.
-
+npm run dev. starts the app on localhost:5173.
 */
 
 // imports
