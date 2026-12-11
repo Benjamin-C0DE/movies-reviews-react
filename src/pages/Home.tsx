@@ -29,7 +29,7 @@ type Review = {
     createdDate: string;
 };
 
-// 
+
 export default function Home() {
     const [movies, setMovies] = useState<Movie[]>([]);
     const [movieRatings, setMovieRatings] = useState<Record<number, number>>({});
