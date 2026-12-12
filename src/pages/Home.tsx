@@ -5,7 +5,6 @@ npm run dev. starts the app on localhost:5173.
 // imports
 import { useEffect, useState} from "react";
 import { Link } from "react-router";
-// import for the logo and hero image
 import strawberryLogo from "../Images/Srawberry_Icon.png";
 import heroImage from "../Images/Strawberry_Hero_image.png";
 
@@ -122,7 +121,9 @@ export default function Home() {
     };
 
     // ^^ Fuctions and handlers ^^
-    return (// the main container div with a minimum height of 100vh and a flex column layout
+
+
+    return (//Main style for the home page.
         <div style={{
             minHeight: "100vh",
             display: "flex",
@@ -131,7 +132,7 @@ export default function Home() {
             color: "#FFF9ED" 
         }}>
             
-            <header // the header section. Should have a background image
+            <header //background image
                 style={{
                     backgroundImage: `url('${heroImage}')`,
                     backgroundSize: "cover",
@@ -391,7 +392,6 @@ export default function Home() {
                                         <h5 // average audience rating of the movie
                                             className="mb-2"
                                             style={{
-                                                color: "#F7E8D2",
                                                 display: "flex",
                                                 justifyContent: "center",
                                                 alignItems: "center",

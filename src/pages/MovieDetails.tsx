@@ -14,6 +14,7 @@ back button to go back to home page.
 
 import { Link, useParams } from "react-router";
 import { useEffect, useState } from "react";
+import strawberryLogo from "../Images/Srawberry_Icon.png";
 
 // type definitions for Movie and Review
 type Review = {
@@ -56,97 +57,146 @@ export default function MovieDetails() {
     }
 
     return (
-        <main className="container mt-4">
-            <Link
-                to="/"
-                style={{
-                    color: "#8E736C",
-                    textDecoration: "none",
-                    textTransform: "uppercase",
-                    letterSpacing: "2px"
-                }}>
-                Back to Films
-            </Link>
-            <section className="row mt-4">  
-                <div className="col-md-4">
-                    
-                    <div
+        <div
+            style={{
+                minHeight: "100vh",
+                backgroundColor: "#160B0C",
+                color: "#F7E8D2",
+                padding: "30px",
+                paddingBottom: "50px"
+                
+            }}>
+            <main className="container mt-4">
+                <div
+                    style={{
+                        padding: "20px",
+                        borderBottom: "1px solid #D6C4BB",
+                    }}>
+                
+                    <Link
+                        to="/"
                         style={{
-                            width: "100%",
-                            height: "500px",
-                            backgroundColor: "#ddd",
+                            color: "#D6C4BB",
+                            textDecoration: "none",
+                            textTransform: "uppercase",
+                            letterSpacing: "2px",
                         }}>
-                        <img
-                            src={movie.posterUrl}
-                            alt={movie.title}
+                        Back to Films
+                    </Link>
+                </div>
+
+                <section className="row mt-4">
+                    <div
+                        className="col-md-4">
+                    
+                        <div
                             style={{
                                 width: "100%",
-                                height: "100%",
-                                objectFit: "cover"
-                            }}/>
-                    </div>
-                </div>
-
-                <div className="col-md-8">
-                    <h2>{movie.title}</h2>
-
-                    <p>
-                        {movie.genre} | {movie.audienceRating}
-                    </p>
-
-                    <p>
-                        {movie.synopsis}
-                    </p>
-
-                    <h3>Average Rating: {movie.reviews.length > 0 ?
-                        (movie.reviews.reduce(
-                            (sum, review) => sum + review.rating, 0) /
-                            movie.reviews.length).toFixed(1) : 0} / 5
-                    </h3>
-
-                    <div className="row mt-4">
-
-                        <div className="col">
-                            <strong>Runtime</strong>
-                            <p>{movie.runtimeMinutes} Minutes</p>
+                                height: "500px",
+                                backgroundColor: "#ddd",
+                            }}>
+                            <img
+                                src={movie.posterUrl}
+                                alt={movie.title}
+                                style={{
+                                    width: "100%",
+                                    height: "100%",
+                                    objectFit: "cover"
+                                }}/>
                         </div>
-
-                        <div className="col">
-                            <strong>Release Date</strong>
-                            <p>{new Date(movie.releaseDate).toLocaleDateString()}</p>
-                        </div>
-
                     </div>
-                </div>
-            </section>
 
-            <section className="mt-5">
-                <h2>Critic Reviews</h2>
+                    <div className="col-md-8">
+                        <h2>{movie.title}</h2>
 
-                {movie.reviews.map((review, index) => (
+                        <p style={{ color: "#E24750" }}> {movie.genre} | Rated {movie.audienceRating}</p>    
+
+                        <p
+                            style={{
+                                padding: "25px 10px",
+                                lineHeight: "1.6",
+                                backgroundColor: "#291719",
+                                borderColor: "#D6C4BB",
+                                borderStyle: "solid",
+                                borderWidth: "1px"
+                            }}>
+                            {movie.synopsis}
+                        </p>
+
+                        <h3
+                            style={{ padding: "25px 10px",}}>
+                               
+                            Average Rating: {movie.reviews.length > 0 ?
+                            (movie.reviews.reduce(
+                                (sum, review) => sum + review.rating, 0) /
+                                movie.reviews.length).toFixed(1) : 0} / 5
+                        </h3>
+
+                        <div className="row mt-4">
+
+                            <div className="col">
+                                <strong>Runtime</strong>
+                                <p>{movie.runtimeMinutes} Minutes</p>
+                            </div>
+
+                            <div className="col">
+                                <strong>Release Date</strong>
+                                <p>{new Date(movie.releaseDate).toLocaleDateString()}</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <section className="mt-5"
+                style={{
+                    padding: "20px",
+                    borderColor: "#D6C4BB",
+                    borderTop: "1px solid"
+                }}>
+                    <h2 style={{padding: "10px"}} >Critic Reviews</h2>
 
                     <div
-                        key={index}
-                        className="card mb-3">
-                    
-                        <div className="card-body">
+                        style={{
+                            display: "flex",
+                            overflowX: "auto",
+                            gap: "20px",
+                            paddingBottom: "20px"
+                        }}>
 
-                            <h5>Review By {review.reviewer}</h5>
+                        {movie.reviews.map((review, index) => (
 
-                            <p>
-                                Rating: {review.rating} / 5
-                            </p>
+                            <div key={index}
+                                style={{
+                                    minWidth: "350px",
+                                    maxWidth: "350px",
+                                    backgroundColor: "#291719",
+                                    border: "2px solid #789246",
+                                    borderRadius: "12px",
+                                    padding: "25px",
+                                    color: "#FFF9ED",
+                                    flexShrink: 0
+                                }}>
 
-                            <p>
-                                {review.description}
-                            </p>
-                        </div>
-
+                                <h4>Review by {review.reviewer}</h4>       
+                                <p
+                                    style={{
+                                        marginTop: "25px",
+                                        fontSize: "1.25rem"
+                                    }}>
+                                    {review.description}</p>
+                                <p
+                                    style={{
+                                        marginTop: "25px",
+                                        fontSize: "1.5rem"
+                                    }}>
+                                    {review.rating} / 5
+                                </p> 
+                            </div>
+                        ))}
                     </div>
-
-                ))}
-
-            </section>
-        </main>
+                </section>
+            </main>
+        </div>
     )
 }
