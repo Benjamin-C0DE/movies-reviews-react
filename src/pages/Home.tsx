@@ -71,10 +71,6 @@ export default function Home() {
 
         return total / reviews.length;
     }
-    /*
-    Is a sprint 4 requirement but wanted to get it done foe desing purposes. 
-    The average rating is displayed on the movie cards in the carousels.
-    */ 
 
     // function to handle the mouse wheel event for horizontal scrolling of the carousel
     function handleWheel(event: React.WheelEvent<HTMLDivElement>) {
@@ -110,14 +106,11 @@ export default function Home() {
         Horror: "Spoiled Horroricly",
         Musical: "Berry Musical",
         Romance: "Love at First Bite",
-        "SCI-FI": "Fresh From The Future",
+        "SCI-FI": "Sci-Fi's Berry Beyond",
         Thriller: "Suspensefully Spoiled",
         War: "Battle Tested Favorites",
         Western: "The Wild Berry West"
-        /* 
-        would have to add more genres here if admin site adds more genres.
-        Have these for now for the sake of design
-        */
+
     };
 
     // ^^ Fuctions and handlers ^^
@@ -357,7 +350,7 @@ export default function Home() {
                                 .sort((a, b) =>
                                     new Date(b.releaseDate).getTime()-
                                     new Date(a.releaseDate).getTime())
-                                .map(movie => ( // create a card for each movie in the carousel
+                                .map(movie => (
                                 
                                 <Link
                                     key={movie.id}

@@ -56,6 +56,15 @@ export default function MovieDetails() {
         return <p>Loading...</p>;
     }
 
+    //The handleWheel fuction 
+    function handleWheel(event: React.WheelEvent<HTMLDivElement>) {
+        const container = event.currentTarget;
+
+        if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+            container.scrollLeft += event.deltaY;
+        }
+    }
+
     return (
         <div
             style={{
@@ -157,11 +166,13 @@ export default function MovieDetails() {
                     <h2 style={{padding: "10px"}} >Critic Reviews</h2>
 
                     <div
+                        onWheel={handleWheel}
                         style={{
                             display: "flex",
                             overflowX: "auto",
                             gap: "20px",
-                            paddingBottom: "20px"
+                            paddingBottom: "20px",
+                            overscrollBehavior: "contain"
                         }}>
 
                         {movie.reviews.map((review, index) => (
@@ -190,7 +201,7 @@ export default function MovieDetails() {
                                         marginTop: "25px",
                                         fontSize: "1.5rem"
                                     }}>
-                                    {review.rating} / 5
+                                    Rating: {review.rating} / 5
                                 </p> 
                             </div>
                         ))}
